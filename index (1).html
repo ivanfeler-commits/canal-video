@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090b10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Video Studio">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="manifest" href="./manifest.json">
+<title>Canal Video Studio</title>
+<style>
+:root{--bg:#090b10;--panel:#121620;--panel2:#191f2b;--border:#293142;--text:#f3f5fa;--muted:#8993a5;--accent:#a78bfa;--green:#53dfae}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:12px 16px;font-weight:700;min-height:44px}
+button:hover{filter:brightness(1.12)}.primary{background:var(--accent);color:#100c1c}.secondary{background:var(--panel2);color:white;border:1px solid var(--border)}.danger{background:#3a1d27;color:#ffd9df;border:1px solid #693044}
+header{min-height:70px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:12px 4%;position:sticky;top:0;background:#090b10ed;backdrop-filter:blur(15px);z-index:5;gap:12px}
+.logo{font-size:17px;font-weight:900;letter-spacing:1px}.logo span{color:var(--accent)}.status{font-size:12px;color:var(--green)}
+.layout{display:grid;grid-template-columns:225px 1fr;min-height:calc(100vh - 70px)}aside{border-right:1px solid var(--border);padding:18px 12px}
+.nav{display:block;width:100%;text-align:left;background:transparent;color:#aeb7c8;margin:4px 0;padding:12px}.nav.active,.nav:hover{background:#211d32;color:white}
+main{padding:30px 4%;max-width:1450px;width:100%}.page{display:none}.page.active{display:block}h1{font-size:30px;margin:0 0 8px}.subtitle,.muted{color:var(--muted);line-height:1.6}.subtitle{margin-bottom:25px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:20px}.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px}
+.stat{font-size:28px;font-weight:900;margin:10px 0}.label{font-size:13px;color:#c3cada;display:block;margin-top:8px}
+input,textarea,select{width:100%;padding:12px;background:#0b0e15;border:1px solid var(--border);color:white;border-radius:8px;margin:7px 0 15px;min-height:44px}
+textarea{min-height:110px;resize:vertical;line-height:1.55}input:focus,textarea:focus,select:focus{outline:1px solid var(--accent)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.output{background:#090c13;border:1px solid var(--border);padding:16px;border-radius:10px;white-space:pre-wrap;line-height:1.65;color:#d4d9e5;min-height:70px;font-size:13px;overflow-wrap:anywhere}
+.scene,.item{background:var(--panel);border:1px solid var(--border);padding:17px;border-radius:12px;margin:12px 0}.scene h3{color:var(--accent);margin:8px 0}
+.badge{display:inline-block;background:#29233c;color:#c4b5fd;padding:5px 9px;border-radius:5px;font-size:11px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px}.empty{text-align:center;padding:28px;color:var(--muted)}
+a{color:#c4b5fd}footer{text-align:center;color:#687386;padding:25px;font-size:12px}
+.notice{border:1px solid #66532b;background:#211c10;color:#f5d99a;padding:13px;border-radius:9px;font-size:13px;line-height:1.5}
+@media(max-width:800px){.layout{grid-template-columns:1fr}aside{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--border);padding:7px}.nav{white-space:nowrap;width:auto}.grid{grid-template-columns:1fr 1fr}main{padding:22px 14px}h1{font-size:25px}}
+@media(max-width:480px){.grid,.form-grid{grid-template-columns:1fr}.logo{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="logo">CANAL <span>VIDEO STUDIO</span></div><div class="status" id="connection">● ESTUDIO LISTO</div></header>
+<div class="layout">
+<aside>
+<button class="nav active" data-page="home">⌂ Inicio</button>
+<button class="nav" data-page="creator">✦ Crear episodio</button>
+<button class="nav" data-page="library">▣ Personajes y lugares</button>
+<button class="nav" data-page="prompts">✧ Prompts por escena</button>
+<button class="nav" data-page="voice">◖ Narraciones</button>
+<button class="nav" data-page="projects">▤ Proyectos</button>
+<button class="nav" data-page="settings">⚙ Configuración</button>
+</aside>
+<main>
+<section class="page active" id="home">
+<h1>Tu estudio de producción 🎬</h1><p class="subtitle">Organizá historias, continuidad, escenas y prompts para tus videos verticales.</p>
+<div class="grid">
+<div class="card"><div class="muted">EPISODIOS GUARDADOS</div><div class="stat" id="statProjects">0</div><div class="muted">En este dispositivo</div></div>
+<div class="card"><div class="muted">FORMATO</div><div class="stat">9:16</div><div class="muted">TikTok · Reels · Shorts</div></div>
+<div class="card"><div class="muted">DURACIÓN PREDETERMINADA</div><div class="stat">60–75s</div><div class="muted">Editable por episodio</div></div>
+</div>
+<div class="card"><h3>Empezar una producción</h3><p class="muted">Creá un episodio, separalo en escenas y prepará prompts visuales individuales.</p><button class="primary" data-go="creator">+ NUEVO EPISODIO</button></div>
+<div class="card"><h3>Últimos proyectos</h3><div id="recent" class="empty">Todavía no hay proyectos guardados.</div></div>
+<div class="notice">La aplicación funciona sin conexión para consultar y editar los datos guardados en este dispositivo. Las funciones de IA generativa y renderizado de video requieren conectar un servicio externo con backend y credenciales propias.</div>
+</section>
+
+<section class="page" id="creator">
+<h1>Crear episodio</h1><p class="subtitle">Diseñá la historia y generá una escaleta de escenas.</p>
+<div class="card">
+<label class="label">Título del episodio</label><input id="episodeName" placeholder="Ej.: La mansión: los que nunca salieron">
+<div class="form-grid">
+<div><label class="label">Género</label><select id="genre"><option>Misterio</option><option>Suspenso</option><option>Terror psicológico</option><option>Ciencia ficción</option><option>Drama</option><option>Aventura</option><option>Comedia</option></select></div>
+<div><label class="label">Duración</label><select id="duration"><option>60</option><option>65</option><option selected>70</option><option>75</option></select></div>
+<div><label class="label">Estilo visual</label><select id="visual"><option>Cinematográfico hiperrealista</option><option>Animación 3D cinematográfica</option><option>Realismo documental</option><option>Animación 2D</option></select></div>
+<div><label class="label">Tono de narración</label><select id="tone"><option>Misterioso y atrapante</option><option>Emocional</option><option>Intenso y dramático</option><option>Documental natural</option></select></div>
+</div>
+<label class="label">Idea / sinopsis</label><textarea id="idea" placeholder="Contá qué sucede en este episodio..."></textarea>
+<label class="label">Personajes (podés elegir los de tu biblioteca)</label><select id="characterPick"><option value="">Sin personaje guardado seleccionado</option></select>
+<label class="label">Detalles de personajes</label><textarea id="characters" placeholder="Apariencia, edad adulta si corresponde, ropa, personalidad, voz..."></textarea>
+<label class="label">Escenarios</label><select id="locationPick"><option value="">Sin escenario guardado seleccionado</option></select>
+<label class="label">Continuidad obligatoria</label><textarea id="continuity" placeholder="Ropa, objetos, clima, ubicación, heridas no gráficas, relación entre escenas, etc."></textarea>
+<div class="actions"><button class="primary" id="generateEpisode">✦ GENERAR EPISODIO</button><button class="secondary" id="clearCreator">Limpiar</button></div>
+</div><div id="episodeResult"></div>
+</section>
+
+<section class="page" id="library">
+<h1>Biblioteca de continuidad</h1><p class="subtitle">Guardá fichas reutilizables para mantener consistencia entre episodios.</p>
+<div class="card"><h3>Nuevo personaje</h3>
+<label class="label">Nombre</label><input id="charName" placeholder="Nombre del personaje">
+<label class="label">Descripción visual y personalidad</label><textarea id="charDesc" placeholder="Rostro, pelo, ropa habitual, edad adulta aproximada, personalidad, voz..."></textarea>
+<button class="primary" id="saveCharacter">GUARDAR PERSONAJE</button></div>
+<div class="card"><h3>Nuevo escenario</h3>
+<label class="label">Nombre del lugar</label><input id="locName" placeholder="Ej.: Mansión de las afueras">
+<label class="label">Descripción del escenario</label><textarea id="locDesc" placeholder="Arquitectura, distribución, iluminación, colores, objetos fijos, ambiente..."></textarea>
+<button class="primary" id="saveLocation">GUARDAR ESCENARIO</button></div>
+<div class="card"><h3>Personajes guardados</h3><div id="characterList" class="empty">No hay personajes todavía.</div></div>
+<div class="card"><h3>Escenarios guardados</h3><div id="locationList" class="empty">No hay escenarios todavía.</div></div>
+</section>
+
+<section class="page" id="prompts">
+<h1>Prompts por escena</h1><p class="subtitle">Convertí cada escena en una instrucción visual lista para tu generador externo.</p>
+<div class="card">
+<label class="label">Escena / acción</label><textarea id="promptScene" placeholder="Describí qué ocurre visualmente..."></textarea>
+<label class="label">Personajes y continuidad</label><textarea id="promptCharacter" placeholder="Apariencia exacta, vestimenta y elementos que deben mantenerse..."></textarea>
+<div class="form-grid">
+<div><label class="label">Cámara</label><select id="camera"><option>Travelling cinematográfico</option><option>Primer plano dramático</option><option>Plano general</option><option>Cámara lenta</option><option>Cámara en mano naturalista</option><option>Zoom progresivo</option><option>Plano secuencia</option></select></div>
+<div><label class="label">Iluminación</label><select id="lighting"><option>Iluminación dramática cinematográfica</option><option>Luz natural suave</option><option>Sombras y luces puntuales</option><option>Neón cinematográfico</option><option>Luz cálida de atardecer</option></select></div>
+</div>
+<label class="label">Estética</label><select id="aesthetic"><option>Hiperrealismo cinematográfico</option><option>Animación 3D de alta calidad</option><option>Documental realista</option><option>Thriller cinematográfico</option></select>
+<button class="primary" id="generatePrompt">GENERAR PROMPT</button>
+<h3>Resultado</h3><div class="output" id="promptResult">Tu prompt aparecerá acá.</div><div class="actions"><button class="secondary" data-copy="promptResult">COPIAR</button><button class="secondary" data-download="promptResult" data-filename="prompt-escena.txt">DESCARGAR TXT</button></div>
+</div><div class="card"><h3>Generadores externos</h3><p class="muted">Abrí un servicio externo para producir el video con el prompt copiado. La generación y sus límites dependen de cada proveedor.</p><div class="actions"><a href="https://runwayml.com/" target="_blank" rel="noopener">Runway</a><a href="https://www.capcut.com/" target="_blank" rel="noopener">CapCut</a><a href="https://www.canva.com/" target="_blank" rel="noopener">Canva</a></div></div>
+</section>
+
+<section class="page" id="voice">
+<h1>Estudio de narraciones</h1><p class="subtitle">Prepará el texto y la dirección de voz para una herramienta de voz IA.</p>
+<div class="card"><label class="label">Texto o guion</label><textarea id="voiceInput" placeholder="Pegá el texto de la historia..."></textarea>
+<label class="label">Estilo</label><select id="voiceStyle"><option>Misteriosa, profunda y pausada</option><option>Natural, cercana y emocional</option><option>Intensa y cinematográfica</option><option>Documental, español rioplatense natural</option></select>
+<label class="label">Velocidad</label><select id="voiceSpeed"><option>Normal</option><option>Lenta y dramática</option><option>Rápida y dinámica</option></select>
+<button class="primary" id="generateVoice">PREPARAR NARRACIÓN</button><div class="output" id="voiceResult">La narración aparecerá acá.</div><div class="actions"><button class="secondary" data-copy="voiceResult">COPIAR</button><button class="secondary" data-download="voiceResult" data-filename="narracion.txt">DESCARGAR</button></div></div>
+</section>
+
+<section class="page" id="projects">
+<h1>Proyectos</h1><p class="subtitle">Tus episodios guardados en este dispositivo.</p><div class="card" id="projectList"><div class="empty">No hay proyectos.</div></div>
+<div class="actions"><button class="secondary" id="exportAll">EXPORTAR COPIA DE SEGURIDAD</button><label class="secondary" style="display:inline-flex;align-items:center;cursor:pointer">IMPORTAR COPIA<input id="importFile" type="file" accept=".json,application/json" style="display:none"></label></div>
+</section>
+
+<section class="page" id="settings">
+<h1>Configuración</h1><p class="subtitle">Identidad general de tu canal y reglas globales.</p>
+<div class="card"><label class="label">Nombre del canal</label><input id="channelName" placeholder="Nombre de tu canal">
+<label class="label">Estilo visual general</label><textarea id="channelStyle" placeholder="Paleta, atmósfera, ritmo de edición..."></textarea>
+<label class="label">Reglas globales de continuidad</label><textarea id="globalRules" placeholder="Reglas que deben respetarse en todos los episodios..."></textarea>
+<button class="primary" id="saveSettings">GUARDAR CONFIGURACIÓN</button></div>
+<div class="notice">Para conectar un modelo de IA real, no pegues claves secretas en este HTML. Se necesita un pequeño backend seguro que gestione la API y devuelva guiones o videos. Esta versión no simula esa conexión.</div>
+</section>
+</main></div>
+<footer>CANAL VIDEO STUDIO · CREATIVE PRODUCTION SYSTEM</footer>
+
+<script>
+const DBKEY="cvs_v2_data";
+let db=JSON.parse(localStorage.getItem(DBKEY)||'{"projects":[],"characters":[],"locations":[],"settings":{}}');
+const $=id=>document.getElementById(id);
+const save=()=>localStorage.setItem(DBKEY,JSON.stringify(db));
+const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function page(id){document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.page===id));}
+document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>page(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>page(b.dataset.go)));
+function splitIntoScenes(text,n=7){const bits=text.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[text];let a=Array.from({length:n},()=>[]);bits.forEach((s,i)=>a[Math.min(n-1,Math.floor(i*n/bits.length))].push(s.trim()));return a.map(x=>x.join(" ")).filter(Boolean)}
+const titles=["GANCHO INICIAL","PRESENTACIÓN","DESARROLLO","PRIMER GIRO","ESCALADA","REVELACIÓN","CIERRE / CLIFFHANGER"];
+function render(){
+$("statProjects").textContent=db.projects.length;
+$("recent").innerHTML=db.projects.length?db.projects.slice(-3).reverse().map(p=>`<div class="item"><div><b>${esc(p.name)}</b><div class="muted">${esc(p.genre)} · ${p.duration}s</div></div><button class="secondary" data-open="${p.id}">ABRIR</button></div>`).join(""):'<div class="empty">Todavía no hay proyectos guardados.</div>';
+$("projectList").innerHTML=db.projects.length?db.projects.slice().reverse().map(p=>`<div class="item"><div><b>${esc(p.name)}</b><div class="muted">${esc(p.genre)} · ${p.duration}s · ${esc(p.date)}</div></div><div class="actions"><button class="secondary" data-open="${p.id}">ABRIR</button><button class="secondary" data-export="${p.id}">TXT</button><button class="danger" data-delete="${p.id}">ELIMINAR</button></div></div>`).join(""):'<div class="empty">No hay proyectos guardados.</div>';
+$("characterList").innerHTML=db.characters.length?db.characters.map(x=>`<div class="item"><div><b>${esc(x.name)}</b><div class="muted">${esc(x.desc)}</div></div><button class="danger" data-char-del="${x.id}">Eliminar</button></div>`).join(""):'<div class="empty">No hay personajes todavía.</div>';
+$("locationList").innerHTML=db.locations.length?db.locations.map(x=>`<div class="item"><div><b>${esc(x.name)}</b><div class="muted">${esc(x.desc)}</div></div><button class="danger" data-loc-del="${x.id}">Eliminar</button></div>`).join(""):'<div class="empty">No hay escenarios todavía.</div>';
+$("characterPick").innerHTML='<option value="">Sin personaje guardado seleccionado</option>'+db.characters.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("");
+$("locationPick").innerHTML='<option value="">Sin escenario guardado seleccionado</option>'+db.locations.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("");
+$("channelName").value=db.settings.channelName||"";$("channelStyle").value=db.settings.channelStyle||"";$("globalRules").value=db.settings.globalRules||"";
+}
+$("saveCharacter").onclick=()=>{let name=$("charName").value.trim(),desc=$("charDesc").value.trim();if(!name||!desc)return alert("Completá nombre y descripción.");db.characters.push({id:Date.now(),name,desc});save();$("charName").value="";$("charDesc").value="";render()};
+$("saveLocation").onclick=()=>{let name=$("locName").value.trim(),desc=$("locDesc").value.trim();if(!name||!desc)return alert("Completá nombre y descripción.");db.locations.push({id:Date.now(),name,desc});save();$("locName").value="";$("locDesc").value="";render()};
+$("characterPick").onchange=()=>{let x=db.characters.find(x=>String(x.id)===$("characterPick").value);if(x)$("characters").value=x.name+": "+x.desc};
+$("locationPick").onchange=()=>{let x=db.locations.find(x=>String(x.id)===$("locationPick").value);if(x)$("continuity").value+=($("continuity").value?"\n":"")+"Escenario: "+x.name+". "+x.desc};
+$("generateEpisode").onclick=()=>{
+const idea=$("idea").value.trim();if(!idea)return alert("Escribí la idea principal.");
+const name=$("episodeName").value.trim()||"Nuevo episodio",duration=Number($("duration").value),genre=$("genre").value,visual=$("visual").value,tone=$("tone").value;
+const character=$("characters").value,continuity=[$("continuity").value,db.settings.globalRules].filter(Boolean).join("\n");
+const scenes=splitIntoScenes(idea,7);
+const prompts=scenes.map((s,i)=>`ESCENA ${i+1} — ${titles[i]||"DESARROLLO"}\nAcción: ${s}\nPersonajes: ${character||"Respetar fichas de continuidad."}\nContinuidad: ${continuity||"Mantener apariencia, vestuario y escenario entre planos."}\nEstética: ${visual}. Formato vertical 9:16.\nCámara: plano cinematográfico adecuado a la acción. Iluminación coherente. Movimiento natural. Sin cambios involuntarios de identidad, ropa ni utilería.`);
+const script=`CANAL VIDEO STUDIO\nEPISODIO: ${name}\nGÉNERO: ${genre}\nDURACIÓN OBJETIVO: ${duration} segundos\nFORMATO: 9:16 vertical\nESTILO: ${visual}\nTONO DE VOZ: ${tone}\n\nSINOPSIS:\n${idea}\n\nPERSONAJES:\n${character}\n\nCONTINUIDAD:\n${continuity}\n\n${prompts.join("\n\n")}`;
+const p={id:Date.now(),name,genre,duration,idea,character,continuity,visual,tone,scenes,prompts,script,date:new Date().toLocaleDateString("es-AR")};
+db.projects.push(p);save();render();
+$("episodeResult").innerHTML=`<div class="card"><div class="row"><h2>✓ Episodio preparado</h2><span class="badge">9:16 · ${duration}s</span></div>${scenes.map((s,i)=>`<div class="scene"><span class="badge">ESCENA ${i+1}</span><h3>${titles[i]||"DESARROLLO"}</h3><p>${esc(s)}</p><button class="secondary" data-scene-prompt="${i}">ABRIR PROMPT DE ESTA ESCENA</button></div>`).join("")}<h3>Guion y prompts completos</h3><div class="output" id="scriptOutput">${esc(script)}</div><div class="actions"><button class="primary" data-copy="scriptOutput">COPIAR TODO</button><button class="secondary" data-export="${p.id}">DESCARGAR TXT</button></div></div>`;
+};
+$("clearCreator").onclick=()=>{["episodeName","idea","characters","continuity"].forEach(id=>$(id).value="");$("episodeResult").innerHTML=""};
+$("generatePrompt").onclick=()=>{let scene=$("promptScene").value.trim();if(!scene)return alert("Describí la escena.");$("promptResult").textContent=`PROMPT DE VIDEO — 9:16 VERTICAL\n\nESCENA:\n${scene}\n\nPERSONAJES Y CONTINUIDAD:\n${$("promptCharacter").value||"Mantener identidad y vestuario consistentes."}\n\nCÁMARA: ${$("camera").value}\nILUMINACIÓN: ${$("lighting").value}\nESTÉTICA: ${$("aesthetic").value}\n\nDIRECCIÓN: composición cinematográfica clara, movimiento fluido y físicamente coherente, actuación natural, continuidad visual estricta. No agregar personajes ni objetos que no estén indicados. Evitar texto incrustado, subtítulos automáticos y marcas de agua.`};
+$("generateVoice").onclick=()=>{let t=$("voiceInput").value.trim();if(!t)return alert("Pegá el texto.");$("voiceResult").textContent=`DIRECCIÓN DE VOZ EN OFF\nIdioma: español natural.\nEstilo: ${$("voiceStyle").value}.\nVelocidad: ${$("voiceSpeed").value}.\n\nLeer con pronunciación clara, pausas intencionales y emoción contenida. Evitar acento artificial o impostado.\n\nTEXTO:\n${t}`};
+$("saveSettings").onclick=()=>{db.settings={channelName:$("channelName").value,channelStyle:$("channelStyle").value,globalRules:$("globalRules").value};save();alert("Configuración guardada.")};
+function download(text,name,type="text/plain"){const u=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+document.addEventListener("click",e=>{
+const b=e.target.closest("button");if(!b)return;
+if(b.dataset.copy){const t=$(b.dataset.copy).innerText;navigator.clipboard?.writeText(t).then(()=>alert("Copiado.")).catch(()=>alert("No se pudo copiar automáticamente; seleccioná el texto."))}
+if(b.dataset.export){let p=db.projects.find(x=>x.id==b.dataset.export);if(p)download(p.script,p.name.replace(/[^a-z0-9]/gi,"_")+".txt")}
+if(b.dataset.delete){if(confirm("¿Eliminar este episodio?")){db.projects=db.projects.filter(x=>x.id!=b.dataset.delete);save();render()}}
+if(b.dataset.open){let p=db.projects.find(x=>x.id==b.dataset.open);if(p){page("creator");$("episodeName").value=p.name;$("idea").value=p.idea;$("characters").value=p.character;$("continuity").value=p.continuity;$("episodeResult").innerHTML=`<div class="card"><h2>${esc(p.name)}</h2><div class="output" id="scriptOutput">${esc(p.script)}</div><button class="primary" data-copy="scriptOutput">COPIAR TODO</button></div>`}}
+if(b.dataset.scenePrompt){let p=db.projects[db.projects.length-1];let i=Number(b.dataset.scenePrompt);if(p){$("promptScene").value=p.scenes[i];$("promptCharacter").value=p.character+"\n"+p.continuity;page("prompts")}}
+if(b.dataset.charDel){db.characters=db.characters.filter(x=>x.id!=b.dataset.charDel);save();render()}
+if(b.dataset.locDel){db.locations=db.locations.filter(x=>x.id!=b.dataset.locDel);save();render()}
+});
+$("exportAll").onclick=()=>download(JSON.stringify(db,null,2),"canal-video-studio-backup.json","application/json");
+$("importFile").onchange=async e=>{try{let data=JSON.parse(await e.target.files[0].text());if(!data.projects||!data.characters||!data.locations)throw Error();db=data;save();render();alert("Copia importada.")}catch{alert("El archivo no parece una copia válida.")}};
+if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+if(location.protocol==="file:")$("connection").textContent="● MODO ARCHIVO · PWA REQUIERE HTTPS";
+render();
+</script>
+</body></html>
